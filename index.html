@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Eyes on Papua | Amungku - Hentikan Eksploitasi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght=0,700;1,700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-green: #1b3022;
+        --accent-gold: #c5a059;
+        --deep-black: #0a0a0a;
+        --text-light: #f4f4f4;
+        --alert-red: #8e2112;
+        --transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--deep-black);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3 { font-family: "Montserrat", sans-serif; text-transform: uppercase; }
+
+      /* --- JUMBOTRON --- */
+      .jumbotron {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                    url("https://i.pinimg.com/736x/6f/e0/98/6fe098599c7e903849030ff07dbb7998.jpg") center/cover;
+        background-attachment: fixed;
+      }
+      .hero-content h1 { font-size: clamp(3rem, 10vw, 7rem); font-weight: 900; line-height: 0.9; margin-bottom: 20px; }
+      .hero-content p { font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+      .cta-btn {
+        margin-top: 30px;
+        padding: 18px 45px;
+        background: var(--accent-gold);
+        color: #000;
+        text-decoration: none;
+        font-weight: 700;
+        border-radius: 50px;
+        display: inline-block;
+        transition: var(--transition);
+      }
+      .cta-btn:hover { transform: scale(1.05); background: #d4b47a; }
+
+      /* --- ABOUT SECTION STYLES --- */
+      .about-section {
+        padding: 120px 8%;
+        background-color: #0d0d0d;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+      }
+
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* --- PERBAIKAN VERTICAL ALIGNMENT ABOUT SECTION --- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  /* Mengubah dari flex-start ke center agar kedua sisi seimbang di tengah secara vertikal */
+  align-items: center; 
+  min-height: 60vh; /* Memberikan ruang napas yang cukup */
+}
+
+.about-branding {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Memastikan konten di dalamnya benar-benar di tengah */
+  height: 100%;
+}
+
+.about-branding .brand-name {
+  font-size: clamp(3.5rem, 6vw, 5.5rem); /* Ukuran lebih dinamis */
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  background: linear-gradient(to right, #fff, var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Tambahan agar visual lebih stabil */
+  display: block; 
+}
+
+/* Responsif untuk Mobile */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    text-align: center; /* Di mobile, teks branding sebaiknya di tengah layar */
+  }
+  
+  .about-branding {
+    align-items: center;
+  }
+  
+  .gold-divider {
+    margin: 0 auto;
+  }
+}
+
+      .about-branding .sub-title {
+        display: block;
+        color: var(--accent-gold);
+        letter-spacing: 4px;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .gold-divider {
+        width: 80px;
+        height: 4px;
+        background: var(--accent-gold);
+      }
+
+      .about-text .philosophy {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-style: italic;
+        line-height: 1.4;
+        margin-bottom: 30px;
+        color: #fff;
+      }
+
+      .about-text .mission {
+        font-size: 1.1rem;
+        color: #aaa;
+        margin-bottom: 40px;
+        text-align: justify;
+      }
+
+      .about-stats {
+        display: flex;
+        gap: 50px;
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stat-num {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+      }
+
+      /* Responsive About */
+      @media (max-width: 992px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .about-branding .brand-name {
+          font-size: 3.5rem;
+        }
+      }
+
+      /* --- ABOUT ANIMATIONS --- */
+
+/* State awal (Tersembunyi) */
+.reveal, .reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Delay untuk efek beruntun */
+.reveal-delay-1 { transition-delay: 0.2s; }
+.reveal-delay-2 { transition-delay: 0.4s; }
+.reveal-delay-3 { transition-delay: 0.6s; }
+.reveal-delay-4 { transition-delay: 0.8s; }
+
+/* State saat muncul (Aktif) */
+.active-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Penyesuaian Style Stats */
+.stat-plus {
+  font-size: 2rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.brand-name {
+  transition: letter-spacing 1.5s ease-out;
+}
+
+.about-section.active-reveal .brand-name {
+  letter-spacing: 5px; /* Sedikit melebar saat aktif untuk kesan cinematic */
+}
+
+      /* --- SECTION STORY --- */
+      .story-section {
+    height: 180vh; /* Ruang scroll untuk animasi zoom */
+    position: relative;
+    background:#1b3022;
+  }
+
+      .sticky-wrapper {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 0 8%;
+        overflow: hidden;
+      }
+
+      .story-section.left .sticky-wrapper { justify-content: flex-start; }
+      .story-section.right .sticky-wrapper { justify-content: flex-end; }
+
+      .cinematic-card {
+        position: relative;
+        width: 320px;
+        height: 450px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+        display: flex;
+        align-items: flex-end;
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .cinematic-card img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        transition: transform 1s ease;
+      }
+
+      .card-narrative {
+        position: relative;
+        z-index: 2;
+        padding: 50px;
+        background: linear-gradient(to top, rgba(0,0,0,1) 20%, transparent);
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+
+      .card-narrative h3 { color: var(--accent-gold); margin-bottom: 15px; font-size: 2.2rem; }
+      .card-narrative p { font-size: 1.1rem; color: #ddd; max-width: 550px; line-height: 1.7; }
+
+      .bg-text {
+        position: absolute;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 15vw;
+        color: rgba(255,255,255,0.03);
+        font-weight: 900;
+        z-index: 0;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      /* --- PETITION SECTION --- */
+      .petition-section {
+        padding: 120px 8%;
+        background: #fdfdfd;
+        color: #1a1a1a;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .counter-box { background: #f0f0f0; padding: 50px; border-radius: 30px; text-align: center; border: 1px solid #eee; }
+      .counter-number { font-size: 4rem; font-weight: 900; color: var(--alert-red); margin: 10px 0; }
+      .progress-bar { background: #ddd; height: 14px; border-radius: 7px; margin: 25px 0; overflow: hidden; }
+      .progress-fill { background: var(--alert-red); height: 100%; width: 84.3%; }
+      
+      .form-side h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-green); }
+      .petition-form { display: flex; flex-direction: column; gap: 20px; }
+      .petition-form input, .petition-form textarea { 
+        padding: 18px; border: 2px solid #eee; border-radius: 12px; font-family: inherit; font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+      .petition-form input:focus, .petition-form textarea:focus { outline: none; border-color: var(--accent-gold); }
+      .submit-btn { 
+        background: var(--deep-black); color: white; padding: 20px; border: none; 
+        border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1rem;
+        transition: 0.3s;
+      }
+      .submit-btn:hover { background: var(--alert-red); transform: translateY(-3px); }
+
+      @media (max-width: 992px) {
+        .petition-section { grid-template-columns: 1fr; gap: 40px; }
+        .sticky-wrapper { justify-content: center !important; padding: 0 5%; }
+        .cinematic-card { width: 280px; height: 400px; }
+        .hero-content h1 { font-size: 4rem; }
+      }
+
+      .tree-container {
+  position: relative;
+  width: 280px; /* Lebih besar agar rimbunnya terlihat */
+  height: 280px;
+  margin: 0 auto;
+}
+
+.leaf {
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.branch, #main-trunk {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 2s ease-out;
+}
+
+/* Donation Styling */
+.donation-section {
+  padding: 120px 8%;
+  background: var(--primary-green);
+  text-align: center;
+}
+
+.donation-header h2 { font-size: 3rem; margin-bottom: 15px; }
+.donation-header p { max-width: 600px; margin: 0 auto 50px; opacity: 0.8; }
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.donate-card {
+  background: rgba(255,255,255,0.05);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  transition: var(--transition);
+  position: relative;
+}
+
+.donate-card:hover {
+  background: rgba(197, 160, 89, 0.1);
+  transform: translateY(-10px);
+  border-color: var(--accent-gold);
+}
+
+.donate-card.featured {
+  background: var(--accent-gold);
+  color: var(--deep-black);
+  transform: scale(1.05);
+}
+
+.donate-card.featured .amount { color: var(--deep-black); }
+.donate-card.featured .donate-btn { background: var(--deep-black); color: white; }
+
+.badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--deep-black);
+  color: var(--accent-gold);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.amount {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+}
+
+.donate-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent-gold);
+  transition: 0.3s;
+}
+
+.custom-donate {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.custom-donate input {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--accent-gold);
+  padding: 15px;
+  border-radius: 12px;
+  color: white;
+  width: 250px;
+}
+
+/* --- LIVE FEED STYLING --- */
+#live-feed-container {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: rgba(10, 10, 10, 0.9);
+  border: 1px solid var(--accent-gold);
+  padding: 15px 25px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 9999;
+  transform: translateY(150%); /* Tersembunyi di awal */
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#live-feed-container.active {
+  transform: translateY(0);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #25d366; /* Hijau aktif */
+  border-radius: 50%;
+  box-shadow: 0 0 10px #25d366;
+  animation: pulse 1.5s infinite;
+}
+
+#feed-content {
+  font-size: 0.85rem;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+#feed-name {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+    </style>
+  </head>
+  <body>
+
+    <header class="jumbotron">
+      <div class="hero-content">
+        <p>A Call for Justice</p>
+        <h1>ALL EYES<br />ON PAPUA</h1>
+        <a href="#petition" class="cta-btn">TANDA TANGANI PETISI</a>
+      </div>
+    </header>
+
+    <section class="about-section" id="about">
+  <div class="about-container">
+    <div class="about-grid">
+      <!-- Sisi Kiri: Branding dengan Reveal -->
+      <div class="about-branding reveal">
+        <span class="sub-title">Mengenal Gerakan Kami</span>
+        <h2 class="brand-name">AMUNGKU</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <!-- Sisi Kanan: Konten dengan Staggered Reveal (Muncul Bergantian) -->
+      <div class="about-text">
+        <p class="philosophy reveal-delay-1">
+          Diambil dari bahasa suku Amungme, <strong>"Amungku"</strong> berarti <em>"Tanah Kami"</em>. 
+          Bagi kami, tanah bukan sekadar hamparan bumi, melainkan identitas, martabat, dan nafas hidup yang diwariskan leluhur.
+        </p>
+        <p class="mission reveal-delay-2">
+          Lembaga Amungku berdiri sebagai barisan pertahanan terakhir bagi hutan Papua. Kami adalah kolektif aktivis, peneliti, dan putra daerah yang berjuang menjaga kedaulatan hutan adat dari cengkeraman eksploitasi korporasi. Kami percaya bahwa suara Papua adalah suara dunia.
+        </p>
+        
+        <div class="about-stats">
+          <div class="stat-item reveal-delay-3">
+            <span class="stat-num" data-target="12">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Komunitas Adat</span>
+          </div>
+          <div class="stat-item reveal-delay-4">
+            <span class="stat-num" data-target="500">0</span><span class="stat-plus">k+</span>
+            <span class="stat-label">Hektar Hutan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- POIN 1: DEFORESTASI & SAWIT -->
+    <section class="story-section left" id="story1">
+      <span class="bg-text" style="top: 15%; left: 2%;">EXPLOITATION</span>
+      <div class="sticky-wrapper">
+        <div class="cinematic-card">
+          <img src="https://eco-business.imgix.net/uploads/ebmedia/fileuploads/dji_0007_2.jpg?
+          ar=16%3A10&auto=format&dpr=2&fit=crop&ixlib=django-1.2.0&q=45&width=700" alt="Deforestasi">
+          <div class="card-narrative">
+            <h3>Ekspansi Sawit</h3>
+            <p>Hutan primer Papua tengah dibabat demi ambisi industri kelapa sawit. Ribuan hektar tegakan pohon raksasa tumbang, digantikan barisan monokultur yang merusak ekosistem alami tanah Cendrawasih.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POIN 2: MASYARAKAT ADAT -->
+    <section class="story-section right" id="story2">
+      <span class="bg-text" style="top: 15%; right: 2%;">IDENTITY</span>
+      <div class="sticky-wrapper">
+        <div class="cinematic-card">
+          <img src="https://dialogue.earth/content/uploads/2024/03/20240327_Awyu-people-of-Indonesian-Papua_Jurnasyanto-Sukarno_Greenpeace_GP0STWXPZ-1200px-copy.jpeg" alt="Budaya Adat">
+          <div class="card-narrative">
+            <h3>Jantung Kehidupan</h3>
+            <p>Bagi masyarakat adat, hutan bukan sekadar komoditas—ia adalah ibu. Merampas hutan berarti menghapus sejarah, sumber pangan, obat-obatan, dan martabat masyarakat yang telah menjaganya selama ribuan tahun.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POIN 3: FLORA & FAUNA -->
+    <section class="story-section left" id="story3">
+      <span class="bg-text" style="top: 15%; left: 2%;">BIODIVERSITY</span>
+      <div class="sticky-wrapper">
+        <div class="cinematic-card">
+          <img src="https://images.saymedia-content.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_700/MjAxNjkyMDQyMTc3MjkyMDUy/rare-animals-native-to-indonesia.webp" alt="Flora Fauna">
+          <div class="card-narrative">
+            <h3>Kepunahan Senyap</h3>
+            <p>Tanah Papua adalah rumah bagi spesies endemik yang tidak ditemukan di belahan bumi lain. Dari Cendrawasih yang megah hingga Kanguru Pohon yang langka, mereka kini berada di ambang kepunahan karena rumah mereka terbakar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POIN 4: CALL TO ACTION -->
+    <section class="story-section right" id="story4">
+      <span class="bg-text" style="top: 15%; right: 2%;">YOUR VOICE</span>
+      <div class="sticky-wrapper">
+        <div class="cinematic-card">
+          <img src="https://www.greenpeace.org/static/planet4-indonesia-stateless/2023/11/315a6f5e-gp0stxsat-1024x683.jpg" alt="Solidaritas">
+          <div class="card-narrative">
+            <h3>Jadilah Perisai</h3>
+            <p>Diam adalah persetujuan. Sekarang saatnya kita menjadi pelindung terakhir bagi hutan Papua. Satu tanda tangan Anda adalah pesan kuat bagi para pemangku kepentingan bahwa Papua tidak berjuang sendirian.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GANTI BAGIAN PETITION SECTION ANDA DENGAN INI -->
+<section class="petition-section" id="petition">
+  <div class="counter-side">
+    <div class="counter-box">
+      <p>Nafas Hutan yang Terselamatkan:</p>
+      
+      <!-- VISUAL POHON GROWING -->
+      <div class="tree-container">
+  <svg viewBox="0 0 200 200" class="tree-svg">
+    <!-- Batang & Cabang Utama -->
+    <g class="tree-structure" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round">
+      <path d="M100,190 L100,100" />
+      <path d="M100,160 C120,150 140,140 150,110" />
+      <path d="M100,150 C80,140 60,130 50,100" />
+      <path d="M100,120 C130,110 140,80 130,50" />
+      <path d="M100,110 C70,100 60,70 70,40" />
+    </g>
+    
+    <!-- Bagian yang tumbuh (Emas) -->
+    <g id="tree-growth-group" fill="none" stroke="var(--accent-gold)" stroke-width="4" stroke-linecap="round">
+        <path id="main-trunk" d="M100,190 L100,100" />
+        <path class="branch" d="M100,160 C120,150 140,140 150,110" />
+        <path class="branch" d="M100,150 C80,140 60,130 50,100" />
+        <path class="branch" d="M100,120 C130,110 140,80 130,50" />
+        <path class="branch" d="M100,110 C70,100 60,70 70,40" />
+    </g>
+
+    <!-- Kelompok Daun (Akan muncul secara bertahap) -->
+    <g id="leaves-group" fill="var(--accent-gold)" opacity="0.8">
+      <!-- Daun-daun di berbagai posisi -->
+      <circle cx="150" cy="110" r="8" class="leaf" />
+      <circle cx="50" cy="100" r="10" class="leaf" />
+      <circle cx="130" cy="50" r="12" class="leaf" />
+      <circle cx="70" cy="40" r="11" class="leaf" />
+      <circle cx="100" cy="30" r="15" class="leaf" />
+      <circle cx="160" cy="80" r="7" class="leaf" />
+      <circle cx="40" cy="70" r="8" class="leaf" />
+      <circle cx="120" cy="30" r="9" class="leaf" />
+      <circle cx="80" cy="20" r="7" class="leaf" />
+    </g>
+  </svg>
+  <div class="growth-percentage"><span id="percent-val">0</span>%</div>
+</div>
+
+      <div class="counter-number" id="live-counter">84.329</div>
+      <p>Tanda Tangan Terkumpul</p>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div id="petition-container">
+      <h2>Ambil Peran Sekarang</h2>
+      <form class="petition-form" id="main-petition-form">
+        <input type="text" id="signer-name" placeholder="Nama Lengkap Anda" required />
+        <input type="email" id="signer-email" placeholder="Alamat Email Aktif" required />
+        <button type="submit" class="submit-btn">TANDA TANGANI PETISI</button>
+      </form>
+    </div>
+
+    <!-- Message success (tetap seperti sebelumnya) -->
+    <div id="thank-you-message" style="display: none;">
+        <!-- ... (konten thank you sama) ... -->
+    </div>
+  </div>
+</section>
+
+<!-- FITUR BARU: DONATION SECTION -->
+<section class="donation-section" id="donate">
+  <div class="donation-header">
+    <span class="sub-title">Support The Movement</span>
+    <h2>Wujudkan Aksi Nyata</h2>
+    <p>Donasi Anda akan digunakan untuk pendampingan hukum masyarakat adat dan restorasi lahan hutan yang rusak.</p>
+  </div>
+
+  <div class="donation-grid">
+    <!-- Card 1 -->
+    <div class="donate-card">
+      <div class="amount">Rp 50k</div>
+      <h3>Bibit Harapan</h3>
+      <p>Setara dengan menanam 5 bibit pohon endemik Papua.</p>
+      <button class="donate-btn">PILIH</button>
+    </div>
+    <!-- Card 2 (Featured) -->
+    <div class="donate-card featured">
+      <div class="badge">Terpopuler</div>
+      <div class="amount">Rp 150k</div>
+      <h3>Pelindung Hutan</h3>
+      <p>Mendukung patroli hutan adat selama 1 bulan.</p>
+      <button class="donate-btn">PILIH</button>
+    </div>
+    <!-- Card 3 -->
+    <div class="donate-card">
+      <div class="amount">Rp 500k</div>
+      <h3>Pejuang Adat</h3>
+      <p>Advokasi hukum untuk melawan ekspansi korporasi.</p>
+      <button class="donate-btn">PILIH</button>
+    </div>
+  </div>
+  <div class="custom-donate">
+    <input type="number" placeholder="Masukkan nominal lain (Rp)">
+    <button class="donate-btn">DONASI</button>
+  </div>
+</section>
+
+<!-- LIVE FEED NOTIFICATION -->
+<div id="live-feed-container">
+  <div class="live-dot"></div>
+  <div id="feed-content">
+    <span id="feed-name">Seseorang</span> baru saja menandatangani petisi.
+  </div>
+</div>
+
+    <footer style="padding: 50px; text-align: center; font-size: 0.9rem; opacity: 0.6;">
+        <p>&copy; 2024 All Eyes on Papua Movement. #SavePapuaForest #StopDeforestation</p>
+    </footer>
+
+    <script>
+
+      document.addEventListener("DOMContentLoaded", function() {
+  // 1. FUNGSI COUNT UP UNTUK STATISTIK
+  function animateStats() {
+    const stats = document.querySelectorAll('.stat-num');
+    stats.forEach(stat => {
+      const target = +stat.getAttribute('data-target');
+      let count = 0;
+      const speed = 2000 / target; // Durasi total 2 detik
+
+      const updateCount = () => {
+        if (count < target) {
+          count++;
+          stat.innerText = count;
+          setTimeout(updateCount, speed);
+        } else {
+          stat.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  }
+
+  // 2. INTERSECTION OBSERVER UNTUK REVEAL ON SCROLL
+  const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Tambahkan class aktif ke semua elemen yang ingin di-reveal
+        entry.target.querySelectorAll('[class*="reveal"]').forEach(el => {
+          el.classList.add('active-reveal');
+        });
+        entry.target.classList.add('active-reveal');
+
+        // Jalankan count up hanya sekali
+        if(!entry.target.dataset.animated) {
+          animateStats();
+          entry.target.dataset.animated = "true";
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+
+  aboutObserver.observe(document.querySelector('.about-section'));
+});
+
+      /* --- ANIMATION LOGIC --- */
+      window.addEventListener('scroll', () => {
+        const stories = document.querySelectorAll('.story-section');
+        
+        stories.forEach(story => {
+          const card = story.querySelector('.cinematic-card');
+          const img = story.querySelector('img');
+          const narrative = story.querySelector('.card-narrative');
+          
+          const rect = story.getBoundingClientRect();
+          const viewHeight = window.innerHeight;
+          
+          // Hitung progress scroll (0 sampai 1)
+          let progress = -rect.top / (story.offsetHeight - viewHeight);
+          progress = Math.min(Math.max(progress, 0), 1);
+
+          // Dimensi Responsif
+          const startW = 320;
+          const startH = 450;
+          const maxW = window.innerWidth > 768 ? window.innerWidth * 0.8 : window.innerWidth * 0.9;
+          const maxH = window.innerHeight * 0.75;
+
+          // Interpolasi ukuran card
+          const currentW = startW + (maxW - startW) * progress;
+          const currentH = startH + (maxH - startH) * progress;
+          
+          card.style.width = `${currentW}px`;
+          card.style.height = `${currentH}px`;
+
+          // Parallax pada gambar di dalam card
+          img.style.transform = `scale(${1 + (progress * 0.2)})`;
+
+          // Munculkan teks narasi jika progress > 60%
+          if (progress > 0.6) {
+            narrative.style.opacity = "1";
+            narrative.style.transform = "translateY(0)";
+            img.style.filter = "brightness(0.4) saturate(0.8)";
+          } else {
+            narrative.style.opacity = "0";
+            narrative.style.transform = "translateY(40px)";
+            img.style.filter = "brightness(1) saturate(1)";
+          }
+        });
+      });
+
+      
+  document.addEventListener("DOMContentLoaded", function() {
+    const formContainer = document.getElementById('petition-container');
+    const thanksMessage = document.getElementById('thank-you-message');
+    const displayName = document.getElementById('user-display-name');
+    const petitionForm = document.getElementById('main-petition-form');
+
+    // 1. CEK APAKAH SUDAH PERNAH TANDA TANGAN
+    const hasSigned = localStorage.getItem('amungku_signed');
+    const savedName = localStorage.getItem('amungku_user_name');
+
+    if (hasSigned) {
+      formContainer.style.display = 'none';
+      thanksMessage.style.display = 'block';
+      displayName.innerText = savedName;
+      updateCounterLocally(true); // Tambahkan 1 ke counter secara visual
+    }
+
+    // 2. PROSES SAAT FORM DIKIRIM
+    petitionForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('signer-name').value;
+      const email = document.getElementById('signer-email').value;
+
+      // SIMULASI OTP
+      let otp = prompt("Sistem Amungku: Masukkan kode OTP yang dikirim ke " + email + " (Gunakan kode: 1945)");
+
+      if (otp === "1945") {
+        // SIMPAN KE LOCAL STORAGE
+        localStorage.setItem('amungku_signed', 'true');
+        localStorage.setItem('amungku_user_name', name);
+
+        // TRANSISI TAMPILAN
+        formContainer.style.opacity = '0';
+        setTimeout(() => {
+          formContainer.style.display = 'none';
+          thanksMessage.style.display = 'block';
+          displayName.innerText = name;
+          updateCounterLocally(true);
+        }, 500);
+
+        alert("Tanda tangan berhasil diverifikasi!");
+      } else {
+        alert("Kode OTP salah. Silakan coba lagi.");
+      }
+    });
+
+    // FUNGSI UNTUK UPDATE COUNTER SECARA VISUAL (Gimmick Frontend)
+    function updateCounterLocally(isPlusOne) {
+      const counterEl = document.getElementById('live-counter');
+      const progressEl = document.getElementById('live-progress');
+      let currentCount = 84329;
+      
+      if(isPlusOne) {
+        currentCount += 1;
+        counterEl.innerText = currentCount.toLocaleString('id-ID');
+        // Update bar sedikit
+        progressEl.style.width = "84.33%"; 
+      }
+    }
+  });
+
+  // Fungsi untuk Anda testing (menghapus status tanda tangan)
+  function resetSimulasi() {
+    localStorage.removeItem('amungku_signed');
+    localStorage.removeItem('amungku_user_name');
+    location.reload();
+  }
+
+  function updateTreeProgress(percent) {
+  const branches = document.querySelectorAll('.branch, #main-trunk');
+  const leaves = document.querySelectorAll('.leaf');
+  const percentText = document.getElementById('percent-val');
+  
+  // Animasikan Batang & Cabang
+  branches.forEach(branch => {
+    branch.style.strokeDashoffset = 200 - (200 * (percent / 100));
+  });
+
+  // Animasikan Daun muncul bertahap berdasarkan persen
+  leaves.forEach((leaf, index) => {
+    // Daun muncul satu per satu seiring persen bertambah
+    const threshold = (index / leaves.length) * 100;
+    if (percent >= threshold) {
+        leaf.style.transform = "scale(1)";
+    }
+  });
+
+  // Counter angka yang smooth
+  let currentVal = 0;
+  const duration = 2000;
+  const step = percent / (duration / 16);
+  
+  const counterInterval = setInterval(() => {
+    currentVal += step;
+    if (currentVal >= percent) {
+      percentText.innerText = Math.round(percent);
+      clearInterval(counterInterval);
+    } else {
+      percentText.innerText = Math.round(currentVal);
+    }
+  }, 16);
+}
+
+const signers = [
+  { name: "Andi Saputra", city: "Jayapura" },
+  { name: "Siti Aminah", city: "Jakarta" },
+  { name: "Budi Cahyono", city: "Surabaya" },
+  { name: "Maria Gebze", city: "Merauke" },
+  { name: "Rizky Pratama", city: "Bandung" },
+  { name: "Anselmus", city: "Mimika" }
+];
+function runLiveFeed() {
+  const container = document.getElementById('live-feed-container');
+  const nameEl = document.getElementById('feed-name');
+  
+  setInterval(() => {
+    const randomSigner = signers[Math.floor(Math.random() * signers.length)];
+    nameEl.innerText = `${randomSigner.name} (${randomSigner.city})`;
+    
+    // Munculkan
+    container.classList.add('active');
+    
+    // Sembunyikan setelah 4 detik
+    setTimeout(() => {
+      container.classList.remove('active');
+    }, 4000);
+    
+  }, 8000); // Muncul setiap 8 detik
+}
+// Trigger saat scroll
+const treeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      updateTreeProgress(84.3); // Target Persentase
+    }
+  });
+}, { threshold: 0.5 });
+
+treeObserver.observe(document.querySelector('.tree-container'));
+
+// Jalankan Live Feed saat window load
+window.addEventListener('load', runLiveFeed);
+
+</script>
+    </script>
+  </body>
+</html>
